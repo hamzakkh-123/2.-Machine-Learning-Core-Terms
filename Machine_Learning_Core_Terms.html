@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Machine Learning and Core Terms of Machine Learning</title>
+<meta name="claude:search" content="A 13-slide animated presentation on machine learning and its five core terms (dataset, features, labels, model, training), then everyday examples. Each slide has a live demo: mango picking, traffic routes, cooking with salt, bank fraud alerts, a phone keyboard and voice assistants. Dark navy futuristic AI look with neural network particles. Also called an AI slide deck.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#050914;--c:#22d3ee;--b:#3b82f6;--p:#a855f7;--t:#e6edff;--m:#94a3c8;--g:rgba(14,24,58,.62);--ln:rgba(120,160,255,.25);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{position:relative;background:radial-gradient(ellipse at 15% 0,#12236b66,transparent 55%),radial-gradient(ellipse at 95% 100%,#5b1d9a55,transparent 50%),var(--bg);color:var(--t);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.slide{position:absolute;inset:4px 0 66px;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:30px;align-items:center;padding:24px 5vw;opacity:0;visibility:hidden;transform:translateX(70px) scale(.98);filter:blur(8px);transition:all .7s cubic-bezier(.2,.7,.2,1)}
+.slide.on{opacity:1;visibility:visible;transform:none;filter:none}.slide.pv{transform:translateX(-70px) scale(.98)}
+.slide.c{grid-template-columns:1fr;text-align:center;justify-items:center;align-content:center}
+h1,h2{background:linear-gradient(90deg,#fff,#7dd3fc 45%,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.12;letter-spacing:-.01em}
+h1{font-size:clamp(32px,6vw,76px);max-width:15em}h2{font-size:clamp(30px,3.9vw,56px);margin-bottom:14px}
+h1 .w{display:inline-block;opacity:0;transform:translateY(30px);margin-right:0;background:linear-gradient(90deg,#fff,#7dd3fc 60%,#c084fc);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;padding-bottom:.08em}
+.on h1 .w{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.lead{color:#bfe9ff;font-size:clamp(19px,2.3vw,30px);margin-bottom:16px;line-height:1.4}
+.sub{color:var(--m);font-size:clamp(18px,2.4vw,30px);margin-top:18px}
+ul{list-style:none;display:grid;gap:10px}li{padding-left:24px;position:relative;font-size:clamp(17px,2vw,27px);line-height:1.3}
+li::before{content:"";position:absolute;left:2px;top:.5em;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.on .txt>*{animation:up .7s both}.on .txt>*:nth-child(2){animation-delay:.12s}.on .txt>*:nth-child(3){animation-delay:.24s}.on .txt>*:nth-child(4){animation-delay:.36s}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chip{border:1px solid var(--ln);background:#12204f99;border-radius:99px;padding:6px 13px;font-size:14px;display:inline-flex;gap:7px;align-items:center}.chip i{width:9px;height:9px;border-radius:50%}
+.demo{background:var(--g);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--ln);border-radius:20px;padding:14px;box-shadow:0 0 50px #3b82f630,inset 0 0 30px #22d3ee10;min-width:0}
+canvas.m{width:100%;height:auto;display:block;border-radius:12px;background:#050b1e}
+.cap{margin-top:10px;font-size:clamp(15px,1.6vw,20px);color:#bfe9ff;min-height:2.7em;display:flex;gap:9px;align-items:center}.cap::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+#nn,#nn9,#nn10{position:absolute;inset:0;width:100%;height:100%;opacity:.55;z-index:-1}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mc{background:#0a1230bb;border:1px solid var(--ln);border-radius:12px;padding:10px 8px;text-align:center;transition:.4s}.mc.scan{border-color:var(--c);box-shadow:0 0 18px #22d3ee88;transform:translateY(-4px)}
+.mango{width:50px;height:68px;margin:6px auto 10px;border-radius:55% 45% 50% 50%/60% 60% 40% 40%;transform:rotate(-18deg);box-shadow:inset -8px -8px 14px #0006,0 0 14px #ffffff22}
+.ft{font-size:11px;color:var(--m);text-align:left;margin:5px 0}.ft i{display:block;height:6px;background:#1a2550;border-radius:4px;overflow:hidden;margin-top:2px}.ft b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b),var(--c));transition:width 1s}
+.vd{font-size:12px;min-height:4em;margin-top:6px;opacity:0;transition:.4s}.vd.on{opacity:1}.vd small{display:block;color:var(--m)}.sw{color:#4ade80}.so{color:#fb923c}
+.acc{margin-top:12px;font-size:13px;color:#bfe9ff}.acc i{display:block;height:8px;background:#1a2550;border-radius:5px;overflow:hidden;margin-top:4px}.acc b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),var(--c));transition:width 1s}
+.fr{font-size:13px}.fh{display:flex;justify-content:space-between;color:var(--c);padding:2px 4px 8px}.rb{height:7px;border-radius:5px;background:#1a2550;overflow:hidden;margin-bottom:8px}.rb b{display:block;height:100%;width:5%;transition:all .8s}
+#tx{min-height:225px}.row{display:grid;grid-template-columns:1.3fr 1fr 1.2fr auto;gap:8px;align-items:center;padding:9px;border-radius:9px;background:#0a1230cc;margin:6px 0;animation:in .5s}
+.row small{color:var(--m)}.row em{font-style:normal;font-size:11px;padding:3px 8px;border-radius:99px}.ok{background:#14532d;color:#86efac}.fl{background:#7f1d1d;color:#fecaca}
+.row.bad{background:#3b0b19;border:1px solid #ef4444;box-shadow:0 0 18px #ef444499;animation:in .5s,gl 1s .5s 3}
+@keyframes in{from{opacity:0;transform:translateY(-14px)}}@keyframes gl{50%{box-shadow:0 0 34px #ef4444}}
+.al{display:none;margin-top:6px;padding:10px;border-radius:10px;border:1px solid #ef4444;background:#2a0b14;font-size:13px}.al.on{display:block;animation:in .5s}.al p{margin-bottom:8px}
+.s{background:#17224d;color:var(--t);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;cursor:pointer;transition:.2s}.s:hover{border-color:var(--c);box-shadow:0 0 12px #22d3ee66}
+.ph{max-width:330px;margin:auto;background:#081029;border:2px solid #3b4a8a;border-radius:26px;padding:12px}.ti{min-height:62px;background:#030717;border-radius:10px;padding:10px;font-size:16px;word-break:break-word}
+.ti u{display:inline-block;width:2px;height:1em;background:var(--c);vertical-align:-2px;margin-left:1px;animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+.sg{display:flex;gap:6px;margin:8px 0;min-height:34px}.sg .s{flex:1;color:#7dd3fc}
+.r{display:flex;gap:4px;justify-content:center;margin:5px 0}.k{flex:1;max-width:30px;padding:10px 0;border-radius:6px;background:#17224d;border:0;color:var(--t);font:inherit;font-size:14px;cursor:pointer;transition:.15s}.k.p{background:var(--c);color:#001;box-shadow:0 0 14px var(--c);transform:scale(1.15)}.k.sp{max-width:none}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0;width:min(620px,90vw)}.tl div{background:var(--g);border:1px solid var(--ln);border-radius:14px;padding:12px 6px;font-size:14px;backdrop-filter:blur(10px)}.tl svg{width:52px;height:52px;display:block;margin:0 auto 6px;overflow:visible}
+.a1{animation:pu 1.6s infinite alternate;transform-origin:center;transform-box:fill-box}.a2{stroke-dasharray:6 6;animation:ds 1s linear infinite}.a3{animation:fa 1.2s infinite}.a3:nth-child(2){animation-delay:.4s}.a3:nth-child(3){animation-delay:.8s}
+.a4{animation:gw 1.6s infinite alternate}.a5{animation:bk 1.2s infinite}.a5:nth-child(2){animation-delay:.3s}.a5:nth-child(3){animation-delay:.6s}.a6{animation:wv .9s infinite alternate;transform-box:fill-box;transform-origin:center}.a6:nth-child(2){animation-delay:.2s}.a6:nth-child(3){animation-delay:.4s}.a6:nth-child(4){animation-delay:.1s}
+@keyframes pu{to{transform:scale(1.12);filter:drop-shadow(0 0 6px #f59e0b)}}@keyframes ds{to{stroke-dashoffset:-12}}@keyframes fa{0%{transform:translateY(-8px);opacity:0}60%{opacity:1}100%{transform:translateY(10px);opacity:0}}@keyframes gw{to{filter:drop-shadow(0 0 8px #22d3ee)}}@keyframes bk{50%{opacity:.25}}@keyframes wv{from{transform:scaleY(.3)}to{transform:scaleY(1.3)}}
+.end{font-size:clamp(16px,2vw,24px);color:#c4b5fd;text-shadow:0 0 18px #a855f7}.by{margin-top:12px;color:#c4b5fd;font-size:clamp(16px,2vw,24px)}.by b{color:#fff;text-shadow:0 0 16px #22d3ee}
+.q{margin-top:16px;padding:10px 14px;border-left:3px solid var(--p);background:#1b1450aa;border-radius:0 10px 10px 0;color:#e9d5ff;font-size:clamp(16px,1.8vw,24px);line-height:1.3}
+.ty{position:relative;display:grid;place-items:center;padding:60px 0 10px}.ty .orb{position:absolute;top:0;width:70px;height:70px;border-radius:50%;border:2px solid var(--c);box-shadow:0 0 30px var(--c),inset 0 0 25px var(--p);animation:or 3s ease-in-out infinite}.ty .orb::before,.ty .orb::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--p);animation:rp 3s ease-out infinite}.ty .orb::after{animation-delay:1.5s}
+.big{font-size:clamp(44px,9vw,120px)}.on .big{animation:up 1s .2s both,gl2 3s 1.2s infinite alternate}.on .ty~*{animation:up .8s .9s both}.qm{display:inline-block;animation:pu 1.2s infinite alternate}
+@keyframes or{50%{transform:scale(1.2)}}@keyframes rp{to{transform:scale(3.2);opacity:0}}@keyframes gl2{to{filter:drop-shadow(0 0 22px #a855f7)}}
+.ctl{position:fixed;z-index:5;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:58px;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 14px;background:linear-gradient(transparent,#050914dd 40%)}
+.ctl button{width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:#12204fcc;color:var(--t);font-size:18px;cursor:pointer;transition:.2s}.ctl button:hover{border-color:var(--c);box-shadow:0 0 16px #22d3ee88}
+#num{font-size:14px;color:var(--m);min-width:54px;text-align:center}
+#pg{position:fixed;z-index:6;top:env(safe-area-inset-top,0px);left:0;height:3px;width:11%;background:linear-gradient(90deg,var(--b),var(--c),var(--p));box-shadow:0 0 12px var(--c);transition:width .6s}
+@media(max-width:860px){.slide{grid-template-columns:1fr;overflow-y:auto;align-content:start;align-items:start;gap:16px;padding:18px 16px}.slide.c{align-content:center}.mango{width:38px;height:52px}.row{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+#nnA,#nnB{position:absolute;inset:0;width:100%;height:100%;opacity:.55;z-index:-1}
+.kd{display:grid;gap:12px;min-height:290px;align-content:center}
+[data-a]{opacity:0;transform:translateY(14px) scale(.85);transition:all .55s cubic-bezier(.2,.7,.2,1)}[data-a].sh{opacity:1;transform:none}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.pg.f5{grid-template-columns:repeat(5,1fr)}
+.pc{background:#0a1230bb;border:1px solid var(--ln);border-radius:12px;padding:10px 4px;text-align:center;font-size:36px;line-height:1.15}.pc small{display:block;font-size:12px;color:var(--m)}
+.tg{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:#7c3aed;color:#fff;box-shadow:0 0 12px #a855f7}
+.flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.bx{background:var(--g);border:1px solid var(--ln);border-radius:16px;padding:12px 16px;font-size:44px;text-align:center;line-height:1.15}.bx small{display:block;font-size:14px;color:#bfe9ff}
+.ar{font-size:28px;color:var(--c)}.mdl{border-color:var(--p);animation:pu 1.4s infinite alternate}
+.clue,.rw{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#0a1230cc;border:1px solid var(--ln);border-radius:10px;padding:9px 13px;font-size:15px}.clue{border-color:var(--c)}.clue b{color:var(--c)}.rw small{color:var(--m)}
+.kx{text-align:center;padding:9px 12px;border-radius:10px;background:#1b1450aa;border:1px solid var(--p);color:#e9d5ff;font-size:16px}
+</style></head><body>
+<canvas id="bg"></canvas><div id="pg"></div>
+
+<section class="slide c on">
+<canvas id="nn"></canvas>
+<h1 id="h1">Machine Learning and Core Terms of Machine Learning</h1>
+<p class="sub">Learn the core terms, then see them in three everyday stories</p><p class="by">Presented by <b>Fahad Ibrahim</b></p>
+</section>
+
+<section class="slide"><div class="txt"><h2>What Is Machine Learning?</h2><p class="lead">Machine Learning is a type of AI that allows computers to learn from data and make predictions without being explicitly programmed for every task.</p>
+<ul><li>It looks at lots of data.</li><li>It finds patterns in the data.</li><li>It uses the patterns to make predictions.</li></ul></div>
+<div class="demo"><canvas class="m" id="c1"></canvas><div class="cap"><span id="cap1"></span></div></div></section>
+
+<section class="slide c"><canvas id="nnA"></canvas><h1 class="dv">Core Terms of Machine Learning</h1><div class="txt"><p class="sub">Five easy words every beginner should know</p><div class="chips" style="justify-content:center"><span class="chip"><i style="background:#22d3ee"></i>1 · Dataset</span><span class="chip"><i style="background:#3b82f6"></i>2 · Features</span><span class="chip"><i style="background:#a855f7"></i>3 · Labels</span><span class="chip"><i style="background:#22d3ee"></i>4 · Model</span><span class="chip"><i style="background:#3b82f6"></i>5 · Training</span></div></div></section>
+<section class="slide"><div class="txt"><h2>Dataset</h2><p class="lead">A collection of examples used to teach a computer.</p><div class="chips"><span class="chip"><i style="background:#22d3ee"></i>Core Term 1 of 5</span></div><ul><li>More examples help it learn better.</li><li>Example: 1,000 photos of cats and dogs.</li></ul></div><div class="demo"><div class="kd" id="k1"><div class="fh"><span>📁 Pet Photos Dataset</span><span id="n1">Examples: 0</span></div><div class="pg"><div class="pc" data-a="1">🐱<small>photo 1</small></div><div class="pc" data-a="2">🐶<small>photo 2</small></div><div class="pc" data-a="3">🐱<small>photo 3</small></div><div class="pc" data-a="4">🐶<small>photo 4</small></div><div class="pc" data-a="5">🐶<small>photo 5</small></div><div class="pc" data-a="6">🐱<small>photo 6</small></div><div class="pc" data-a="7">🐶<small>photo 7</small></div><div class="pc" data-a="8">🐱<small>photo 8</small></div></div><div class="kx" data-a="9">…and many more photos!</div></div><div class="cap"><span id="capk1"></span></div></div></section>
+<section class="slide"><div class="txt"><h2>Features (Inputs – X)</h2><p class="lead">The clues a computer uses to make a guess.</p><div class="chips"><span class="chip"><i style="background:#22d3ee"></i>Core Term 2 of 5</span><span class="chip"><i style="background:#a855f7"></i>X = Inputs</span></div><ul><li>Clues describe each example.</li><li>Example: Ears, nose and size help tell a cat from a dog.</li></ul></div><div class="demo"><div class="kd" id="k2"><div class="flow"><div class="pc" style="font-size:84px;padding:16px 28px">🐶</div><div style="display:grid;gap:8px"><div class="clue" data-a="1"><span>👂 Ears</span><b>Floppy</b></div><div class="clue" data-a="2"><span>👃 Nose</span><b>Big</b></div><div class="clue" data-a="3"><span>📏 Size</span><b>Medium</b></div></div></div><div class="kx" data-a="4">These clues are the Features (X)</div></div><div class="cap"><span id="capk2"></span></div></div></section>
+<section class="slide"><div class="txt"><h2>Labels (Targets – Y)</h2><p class="lead">The correct answers that help a computer learn.</p><div class="chips"><span class="chip"><i style="background:#22d3ee"></i>Core Term 3 of 5</span><span class="chip"><i style="background:#a855f7"></i>Y = Targets</span></div><ul><li>Every example has its right answer.</li><li>Example: A photo tagged “Cat” or “Dog”.</li></ul></div><div class="demo"><div class="kd" id="k3"><div class="pg"><div class="pc" >🐱<br><span class="tg" data-a="1">Cat</span></div><div class="pc" >🐶<br><span class="tg" data-a="2">Dog</span></div><div class="pc" >🐱<br><span class="tg" data-a="3">Cat</span></div><div class="pc" >🐶<br><span class="tg" data-a="4">Dog</span></div></div><div class="kx" data-a="5">The tags are the Labels (Y) — the right answers</div></div><div class="cap"><span id="capk3"></span></div></div></section>
+<section class="slide"><div class="txt"><h2>Model</h2><p class="lead">The computer program that learns patterns from data.</p><div class="chips"><span class="chip"><i style="background:#22d3ee"></i>Core Term 4 of 5</span></div><ul><li>It is like the brain of the system.</li><li>Example: A student who learns to spot cats and dogs.</li></ul></div><div class="demo"><div class="kd" id="k4"><div class="flow"><div class="bx" data-a="1">📚<small>Data</small></div><span class="ar" data-a="1">➜</span><div class="bx mdl" data-a="2">🧠<small>Model</small></div><span class="ar" data-a="3">➜</span><div class="bx" data-a="3">💡<small>Patterns</small></div></div><div class="kx" data-a="4">“Floppy ears + big nose = Dog”</div></div><div class="cap"><span id="capk4"></span></div></div></section>
+<section class="slide"><div class="txt"><h2>Training</h2><p class="lead">Teaching a computer using examples.</p><div class="chips"><span class="chip"><i style="background:#22d3ee"></i>Core Term 5 of 5</span></div><ul><li>It guesses, checks the answer and gets better.</li><li>Example: A child learning with flashcards.</li></ul></div><div class="demo"><div class="kd" id="k5"><div class="rw" data-a="1"><span style="font-size:30px">🐶</span><span>Try 1 · Model says <b class="so">Cat ✗</b></span><small>Answer: Dog</small></div><div class="rw" data-a="2"><span style="font-size:30px">🐱</span><span>Try 2 · Model says <b class="so">Dog ✗</b></span><small>Answer: Cat</small></div><div class="rw" data-a="3"><span style="font-size:30px">🐶</span><span>Try 3 · Model says <b class="sw">Dog ✓</b></span><small>Answer: Dog</small></div><div class="rw" data-a="4"><span style="font-size:30px">🐱</span><span>Try 4 · Model says <b class="sw">Cat ✓</b></span><small>Answer: Cat</small></div><div class="acc">Learning progress<i><b id="b5"></b></i></div><div class="kx" data-a="5">Practice makes the model better!</div></div><div class="cap"><span id="capk5"></span></div></div></section>
+<section class="slide c"><canvas id="nnB"></canvas><h1 class="dv">Daily Life Examples of Machine Learning</h1><div class="txt"><p class="sub">Now let’s see machine learning in three everyday stories</p><div class="chips" style="justify-content:center"><span class="chip"><i style="background:#22d3ee"></i>Sweet mangoes</span><span class="chip"><i style="background:#3b82f6"></i>Phone keyboard</span><span class="chip"><i style="background:#a855f7"></i>Voice assistants</span></div></div></section>
+<section class="slide"><div class="txt"><h2>Picking Sweet Mangoes</h2><p class="lead">After tasting many mangoes, you learn which ones are sweet.</p>
+<div class="chips"><span class="chip"><i style="background:#22d3ee"></i>Features: color, smell, softness</span><span class="chip"><i style="background:#a855f7"></i>Labels: sweet or sour</span></div>
+<ul><li>Features are what we see, smell and feel.</li><li>Labels are the right answers.</li></ul></div>
+<div class="demo"><div class="mg" id="mg"></div><div class="acc"><span id="ac"></span><i><b id="ab"></b></i></div><div class="cap"><span id="cap2"></span></div></div></section>
+
+
+
+
+<section class="slide"><div class="txt"><h2>Smartphone Keyboard Prediction</h2><p class="lead">Your keyboard learns from how people write.</p>
+<ul><li>It guesses the next word.</li><li>It fixes spelling mistakes. This is autocorrect.</li><li>Try the keyboard yourself!</li></ul></div>
+<div class="demo"><div class="ph"><div class="ti" id="ti"></div><div class="sg" id="sg"></div><div id="kb"></div></div><div class="cap"><span id="cap6"></span></div></div></section>
+
+<section class="slide"><div class="txt"><h2>Voice Assistants</h2><p class="lead">They hear you, understand you and help you.</p>
+<div class="chips"><span class="chip"><i style="background:#c084fc"></i>Siri</span><span class="chip"><i style="background:#4ade80"></i>Google Assistant</span><span class="chip"><i style="background:#22d3ee"></i>Alexa</span></div>
+<ul><li>Sound becomes words.</li><li>Words become meaning.</li><li>All three work in a similar way.</li></ul></div>
+<div class="demo"><canvas class="m" id="c7" style="cursor:pointer"></canvas><div class="cap"><span id="cap7"></span></div></div></section>
+
+<section class="slide c"><canvas id="nn10"></canvas><div class="ty"><span class="orb"></span><h1 class="big">Thank You</h1></div><p class="by">Presented by <b>Fahad Ibrahim</b></p><p class="end">Any questions? <span class="qm">❓</span></p></section>
+
+<div class="ctl"><button id="pv" aria-label="Previous slide">‹</button><span id="num">1 / 13</span><button id="nx" aria-label="Next slide">›</button><button id="fs" aria-label="Full screen">⛶</button></div>
+
+<script>
+const $=s=>document.querySelector(s),S=[...document.querySelectorAll('.slide')],M=[];
+let cur=-1,T=[],loop=null;
+const R=(a,b)=>a+Math.random()*(b-a),cap=(i,t)=>{const e=$('#cap'+i);if(e&&e.textContent!==t)e.textContent=t};
+const C=id=>{const c=$('#'+id);c.width=600;c.height=340;return c.getContext('2d')};
+const tm=(f,ms)=>T.push(setInterval(f,ms)),to=(f,ms)=>T.push(setTimeout(f,ms));
+// background particles
+const bg=$('#bg'),bx=bg.getContext('2d');let P=[];
+function rs(){bg.width=innerWidth;bg.height=innerHeight;P=Array.from({length:Math.min(80,innerWidth/14|0)},()=>({x:R(0,bg.width),y:R(0,bg.height),vx:R(-.3,.3),vy:R(-.3,.3)}))}
+function bgl(){bx.clearRect(0,0,bg.width,bg.height);for(const p of P){p.x=(p.x+p.vx+bg.width)%bg.width;p.y=(p.y+p.vy+bg.height)%bg.height}
+for(let i=0;i<P.length;i++){const a=P[i];bx.fillStyle='rgba(34,211,238,.8)';bx.beginPath();bx.arc(a.x,a.y,1.6,0,7);bx.fill();
+for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){bx.strokeStyle=`rgba(99,140,255,${.25*(1-d/130)})`;bx.beginPath();bx.moveTo(a.x,a.y);bx.lineTo(b.x,b.y);bx.stroke()}}}requestAnimationFrame(bgl)}
+addEventListener('resize',rs);rs();bgl();
+(function fr(t){try{loop&&loop(t/1000)}catch(e){}requestAnimationFrame(fr)})(0);
+// neural network (slides 1 and 9)
+const nn=id=>{const c=$('#'+id),x=c.getContext('2d'),L=[4,7,7,3];let sg=[];return t=>{const w=c.width=c.clientWidth,h=c.height=c.clientHeight;
+const N=L.map((n,i)=>Array.from({length:n},(_,j)=>[w*(.1+.8*i/3),h*(.12+.76*(j+.5)/n)]));
+for(let i=0;i<3;i++)for(const a of N[i])for(const b of N[i+1]){x.strokeStyle='rgba(90,140,255,.2)';x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke()}
+if(Math.random()<.3){const i=R(0,3)|0;sg.push({a:N[i][R(0,L[i])|0],b:N[i+1][R(0,L[i+1])|0],u:0})}
+sg=sg.filter(s=>(s.u+=.02)<1);x.shadowColor='#22d3ee';x.shadowBlur=14;x.fillStyle='#22d3ee';
+for(const s of sg){x.beginPath();x.arc(s.a[0]+(s.b[0]-s.a[0])*s.u,s.a[1]+(s.b[1]-s.a[1])*s.u,3,0,7);x.fill()}
+x.fillStyle='#a855f7';x.shadowColor='#a855f7';N.flat().forEach(([a,b],k)=>{x.beginPath();x.arc(a,b,5+Math.sin(t*2+k)*1.2,0,7);x.fill()})}};
+M[0]=()=>{loop=nn('nn')};M[8]=()=>{loop=nn('nn10')};
+// 2: learning from examples
+M[1]=()=>{const x=C('c1'),D=Array.from({length:20},()=>{const a=R(25,575),b=R(25,315);return{a,b,k:a/600+b/340<1?0:1}}),E=[[160,90],[470,260],[380,60]];
+const dot=(p,k,r=7)=>{x.fillStyle=k?'#a855f7':'#3b82f6';x.shadowColor=x.fillStyle;x.shadowBlur=12;x.beginPath();k?x.rect(p[0]-r,p[1]-r,2*r,2*r):x.arc(p[0],p[1],r,0,7);x.fill();x.shadowBlur=0};
+loop=t=>{const s=t%15;x.clearRect(0,0,600,340);x.font='14px sans-serif';
+D.slice(0,Math.min(20,s/.3|0)).forEach(d=>dot([d.a,d.b],d.k));
+if(s>6){const f=Math.min(1,(s-6)/2.5),o=(1-f)*70*Math.sin(s*8);x.globalAlpha=f;x.strokeStyle='#22d3ee';x.shadowColor='#22d3ee';x.shadowBlur=14;x.lineWidth=3;x.beginPath();x.moveTo(600+o,0);x.lineTo(-o,340);x.stroke();x.globalAlpha=1;x.shadowBlur=0}
+E.forEach((p,i)=>{const e=s-9-i*1.6;if(e>0){const k=p[0]/600+p[1]/340<1?0:1;if(e<.8){x.fillStyle='#94a3b8';x.beginPath();x.arc(p[0],p[1],9,0,7);x.fill();x.fillStyle='#fff';x.fillText('?',p[0]-4,p[1]+5)}else{dot(p,k,9);x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(p[0],p[1],15+Math.sin(e*5)*2,0,7);x.stroke()}}});
+x.fillStyle='#3b82f6';x.beginPath();x.arc(20,326,6,0,7);x.fill();x.fillStyle='#a855f7';x.fillRect(110,320,12,12);x.fillStyle='#cbd5e1';x.fillText('Group A',32,331);x.fillText('Group B',128,331);
+cap(1,s<6?'Step 1: The computer sees many examples.':s<9?'Step 2: It finds a pattern that splits the groups.':'Step 3: It uses the pattern to predict new data.')}};
+// 3: mangoes
+M[2]=()=>{let r=0;const box=$('#mg');
+const round=()=>{r++;const acc=Math.min(.96,.4+r*.12),ms=Array.from({length:4},()=>{const c=Math.random(),sm=Math.random(),so=Math.random();return{c,sm,so,sw:(c+sm+so)/3>.55}});
+box.innerHTML=ms.map((m,i)=>{const h=100-75*m.c;return`<div class="mc" id="m${i}"><div class="mango" style="background:linear-gradient(135deg,hsl(${h} 70% 48%),hsl(${h-15} 85% 45%))"></div>`+['Color','Smell','Softness'].map((n,k)=>`<div class="ft">${n}<i><b data-w="${[m.c,m.sm,m.so][k]*100}"></b></i></div>`).join('')+`<div class="vd"></div></div>`}).join('');
+$('#ac').textContent=`Round ${r} · Accuracy ${Math.round(acc*100)}%`;$('#ab').style.width=acc*100+'%';cap(2,'The AI looks at color, smell and softness.');
+to(()=>box.querySelectorAll('b[data-w]').forEach(b=>b.style.width=b.dataset.w+'%'),80);
+ms.forEach((m,i)=>to(()=>{box.querySelectorAll('.mc').forEach((e,j)=>e.classList.toggle('scan',j===i));const g=Math.random()<acc?m.sw:!m.sw,v=box.children[i].querySelector('.vd');
+v.innerHTML=`AI says <b class="${g?'sw':'so'}">${g?'Sweet':'Sour'}</b> ${g===m.sw?'✓':'✗'}<small>Real: ${m.sw?'Sweet':'Sour'}</small>`;v.classList.add('on');
+cap(2,g===m.sw?'Good guess! The AI was right.':'Wrong guess. The AI learns from the real answer.')},1200+i*1500));
+to(()=>box.querySelectorAll('.mc').forEach(e=>e.classList.remove('scan')),7400);to(round,8600)};round()};
+// 4: traffic
+M[3]=()=>{const x=C('c3'),A=[[60,170],[300,-30],[540,170]],B=[[60,170],[300,370],[540,170]],pt=(u,p)=>{const a=(1-u)**2,b=2*(1-u)*u,c=u*u;return[a*p[0][0]+b*p[1][0]+c*p[2][0],a*p[0][1]+b*p[1][1]+c*p[2][1]]};
+const cars=[];for(let i=0;i<11;i++)cars.push({r:0,u:i/11,v:.0007});for(let i=0;i<4;i++)cars.push({r:1,u:i/4,v:.003});
+loop=t=>{const s=t%17,pick=s>7;x.clearRect(0,0,600,340);x.font='bold 13px sans-serif';
+[[0,A,'#ef4444'],[1,B,'#22c55e']].forEach(([k,P,col])=>{x.globalAlpha=pick&&k==0?.35:1;x.setLineDash([]);x.lineWidth=28;x.strokeStyle='#101a3c';x.beginPath();x.moveTo(...P[0]);x.quadraticCurveTo(...P[1],...P[2]);x.stroke();
+x.lineWidth=2;x.strokeStyle=col;x.shadowColor=col;x.shadowBlur=pick&&k==1?20:4;x.setLineDash([10,10]);x.lineDashOffset=-t*20;x.stroke();x.shadowBlur=0;x.setLineDash([]);x.globalAlpha=1});
+cars.forEach(c=>{c.u=(c.u+c.v)%1;const[px,py]=pt(c.u,c.r?B:A);x.fillStyle=c.r?'#4ade80':'#f87171';x.beginPath();x.arc(px,py,5,0,7);x.fill()});
+x.textAlign='center';x.fillStyle='#fca5a5';x.fillText('Road A · about 32 min · Heavy traffic',300,38);x.fillStyle='#86efac';x.fillText('Road B · about 18 min · Light traffic',300,318);x.textAlign='left';x.fillStyle='#e6edff';x.fillText('Home',20,200);x.fillText('Work',550,200);
+if(s>5&&s<8){x.strokeStyle='#22d3ee';x.lineWidth=2;x.strokeRect(10,10,150,24);x.fillStyle='#22d3ee';x.fillText('AI reads past data…',18,27)}
+if(pick){const u=Math.min(1,(s-8)/6),[bx_,by]=pt(u,B),[ax,ay]=pt(u*.5,A);x.fillStyle='#64748b';x.beginPath();x.arc(ax,ay,7,0,7);x.fill();x.shadowColor='#22d3ee';x.shadowBlur=18;x.fillStyle='#22d3ee';x.beginPath();x.arc(bx_,by,9,0,7);x.fill();x.shadowBlur=0;if(u>=1){x.fillStyle='#22d3ee';x.fillText('Arrived in 18 min!',230,170)}}
+cap(3,s<5?'Past days: Road A is often slow. Road B is often fast.':s<8?'The AI checks the old traffic patterns.':s<14?'The AI picks Road B. The blue car is faster than the grey car.':'Road B saved about 14 minutes.')}};
+// 5: cooking
+M[4]=()=>{const x=C('c4'),A=[[.92,'Try 1: Too salty! Use less next time.'],[.15,'Try 2: Too bland. Add a little more.'],[.62,'Try 3: Almost! A bit less.'],[.5,'Try 4: Perfect! The cook has learned.']];
+loop=t=>{const k=(t/5|0)%4,s=t%5,a=A[k][0],g=Math.min(1,s/2.4),pour=s<2.4;x.clearRect(0,0,600,340);x.textAlign='center';
+x.fillStyle='#1b2547';x.strokeStyle='#22d3ee';x.lineWidth=2;x.beginPath();x.roundRect(170,160,230,110,[0,0,40,40]);x.fill();x.stroke();
+x.fillStyle='#c2410c';x.beginPath();x.ellipse(285,162,115,22,0,0,7);x.fill();x.stroke();
+for(let i=0;i<5;i++){const u=(t*.5+i*.2)%1;x.fillStyle=`rgba(255,255,255,${.5-u*.5})`;x.beginPath();x.arc(215+i*40,150-u*45,3+u*4,0,7);x.fill()}
+x.save();x.translate(285,60);x.rotate(pour?Math.PI:Math.PI*Math.max(0,1-(s-2.4)/.4));x.fillStyle='#cbd5e1';x.beginPath();x.roundRect(-15,-22,30,42,6);x.fill();x.fillStyle='#64748b';x.fillRect(-15,-26,30,8);x.restore();
+if(pour){x.fillStyle='#fff';for(let i=0;i<a*50;i++){const ph=(s*1.5+i*.173)%1;x.fillRect(285+Math.sin(i*7.1)*13,85+ph*72,2,2)}}
+const gr=x.createLinearGradient(60,0,540,0);gr.addColorStop(0,'#3b82f6');gr.addColorStop(.5,'#22c55e');gr.addColorStop(1,'#ef4444');x.fillStyle=gr;x.beginPath();x.roundRect(60,300,480,10,5);x.fill();
+x.strokeStyle='#fff';x.lineWidth=2;x.strokeRect(60+480*.42,296,480*.16,18);const nx=60+480*a*g;x.fillStyle='#fff';x.beginPath();x.moveTo(nx,296);x.lineTo(nx-7,284);x.lineTo(nx+7,284);x.fill();
+x.font='12px sans-serif';x.fillStyle='#94a3c8';x.fillText('Too bland',90,330);x.fillText('Just right',300,330);x.fillText('Too salty',510,330);
+x.font='bold 13px sans-serif';x.fillStyle='#bfe9ff';x.fillText('Cook skill',480,80);x.fillStyle='#1a2550';x.fillRect(420,90,120,8);x.fillStyle='#a855f7';x.fillRect(420,90,120*(k+(s>2.6?1:.3))/4,8);
+for(let i=0;i<4;i++){x.fillStyle=i<=k&&s>2.6||i<k?'#22d3ee':'#1a2550';x.beginPath();x.arc(50+i*22,40,7,0,7);x.fill()}x.textAlign='left';x.fillStyle='#94a3c8';x.font='12px sans-serif';x.fillText('Tries',32,68);
+cap(4,pour?'The cook adds salt and tastes the soup.':A[k][1])}};
+// 6: fraud
+M[5]=()=>{const tx=$('#tx'),al=$('#al'),rk=$('#rk'),rb=$('#rb'),p=al.querySelector('p'),
+N=[['Coffee shop','$4.50','Card','Home city · 9:10 AM'],['Grocery store','$38.20','Wallet','Home city · 6:40 PM'],['Bus pass','$12.00','Wallet','Home city · 8:05 AM'],['Pharmacy','$21.75','Card','Home city · 5:30 PM']],X=['Electronics store','$4,820.00','Card','Far away · 3:12 AM'];
+const add=(d,bad)=>{const r=document.createElement('div');r.className='row'+(bad?' bad':'');r.innerHTML=`<b>${d[0]}</b><span>${d[1]} · ${d[2]}</span><small>${d[3]}</small><em class="${bad?'fl':'ok'}">${bad?'Flagged':'Normal'}</em>`;tx.prepend(r);while(tx.children.length>4)tx.lastChild.remove()};
+const rs_=(v,t)=>{rb.style.width=v+'%';rb.style.background=v>50?'#ef4444':'#22c55e';rk.textContent='Risk: '+t};
+let n=0;const reset=()=>{tx.innerHTML='';al.classList.remove('on');rs_(5,'Low')};reset();
+$('#by').onclick=()=>{p.textContent='Thanks! The AI learns this payment was safe.';cap(5,'Your answer helps the AI learn.')};$('#bn').onclick=()=>{p.textContent='Card blocked. Your money is safe. The AI learns this was fraud.';cap(5,'Your answer helps the AI learn.')};
+const step=()=>{if(n<4){add(N[n],0);rs_(5+n*2,'Low');cap(5,'The AI checks each payment. This one looks normal.')}else if(n==4){add(X,1);rs_(94,'94% High');al.classList.add('on');p.textContent='Unusual! Big amount, far away, late at night. Card paused. Was this you?';cap(5,'This payment is far from your normal habits. The AI flags it.')}else if(n==10){reset();n=-1}n++};
+step();tm(step,1600)};
+// 7: keyboard
+M[6]=()=>{const ti=$('#ti'),sgE=$('#sg'),kb=$('#kb'),W='the this that there then tell team today tomorrow time going good great home happy hello how here market music morning meet school work weather'.split(' '),
+AC={teh:'the',adn:'and',recieve:'receive',thx:'thanks',wat:'what'},N={'':['I','The','Hello'],i:['am','will','love'],am:['going','happy','here'],going:['to','home','out'],to:['the','school','work'],the:['market','park','office'],market:['today','now','soon'],hello:['friend','there','how']};
+let txt='',auto=true,i=0,sg=[];kb.innerHTML=['qwertyuiop','asdfghjkl','zxcvbnm⌫'].map(r=>`<div class="r">${[...r].map(c=>`<button class="k" data-k="${c}">${c}</button>`).join('')}</div>`).join('')+'<div class="r"><button class="k sp" data-k=" ">space</button></div>';
+const draw=()=>{ti.innerHTML=txt.replace(/</g,'&lt;')+'<u></u>';const m=txt.match(/(\S+)$/),cw=m?m[1].toLowerCase():'',w=txt.trim().split(/\s+/),pw=(cw?w[w.length-2]:w[w.length-1]||'')||'';
+sg=cw?(AC[cw]?[AC[cw]]:W.filter(x=>x.startsWith(cw)&&x!=cw).slice(0,3)):(N[pw.toLowerCase()]||['the','and','to']);
+sgE.innerHTML=sg.map((s,j)=>`<button class="s" data-s="${j}">${s}</button>`).join('');cap(6,cw?'It suggests words as you type.':'It guesses the next word from what you wrote.')};
+const ty=ch=>{if(ch==='⌫')txt=txt.slice(0,-1);else if(ch===' '){const m=txt.match(/(\S+)$/),f=m&&AC[m[1].toLowerCase()];if(f){txt=txt.slice(0,-m[1].length)+f+' ';draw();cap(6,`Autocorrect: “${m[1]}” became “${f}”`);return}txt+=' '}else txt+=ch;draw()};
+const pick=j=>{const s=sg[j];if(!s)return;const m=txt.match(/(\S+)$/);if(m&&!txt.endsWith(' '))txt=txt.slice(0,-m[1].length);txt+=s+' ';draw()};
+kb.onclick=e=>{const b=e.target.closest('.k');if(b){auto=false;ty(b.dataset.k)}};sgE.onclick=e=>{const b=e.target.closest('.s');if(b){auto=false;pick(+b.dataset.s)}};
+const sc=[...'I am going to teh ','S0'];draw();
+tm(()=>{if(!auto)return;if(i<sc.length){const a=sc[i++];if(a=='S0')pick(0);else{const b=kb.querySelector(`[data-k="${a.toLowerCase()}"]`);if(b){b.classList.add('p');to(()=>b.classList.remove('p'),180)}ty(a)}}else if(i++>sc.length+8){txt='';i=0;draw()}},330)};
+// 8: voice
+M[7]=()=>{const x=C('c7'),V=[['What’s the weather today?','Ask weather','Today','It’s sunny and warm.'],['Play relaxing music','Play music','Relaxing','Playing relaxing music…'],['Set an alarm for 7','Set alarm','7:00 AM','Alarm set for 7 AM.']],St=['Listen','Words','Meaning','Reply'],CP=['The microphone hears your voice as sound waves.','The AI turns the sound into words.','The AI finds what you want. This is the intent.','The assistant answers or does the task. Tap to replay.'];let t0=null;$('#c7').onclick=()=>t0=null;
+loop=t=>{if(t0===null)t0=t;const e=t-t0,k=(e/9|0)%3,s=e%9,st=Math.min(3,s/2.25|0),v=V[k];x.clearRect(0,0,600,340);x.textAlign='center';x.font='bold 13px sans-serif';
+St.forEach((n,i)=>{x.fillStyle=st>=i?'#0e7490':'#101a3c';x.strokeStyle=st==i?'#22d3ee':'#243063';x.lineWidth=2;x.beginPath();x.roundRect(14+i*144,12,132,28,8);x.fill();x.stroke();x.fillStyle='#e6edff';x.fillText((i+1)+'. '+n,80+i*144,31)});
+if(st==0)for(let r=0;r<2;r++){const u=((e*.8)+r*.5)%1;x.strokeStyle=`rgba(168,85,247,${.6-u*.6})`;x.beginPath();x.arc(80,130,28+u*34,0,7);x.stroke()}
+x.fillStyle='#7c3aed';x.shadowColor='#a855f7';x.shadowBlur=20;x.beginPath();x.arc(80,130,28,0,7);x.fill();x.shadowBlur=0;x.fillStyle='#fff';x.beginPath();x.roundRect(73,114,14,24,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(80,134,12,0,Math.PI);x.moveTo(80,146);x.lineTo(80,150);x.stroke();
+for(let i=0;i<34;i++){const a=st==0?8+(s>.4?52:10)*Math.abs(Math.sin(e*5+i*.6))*(.5+.5*Math.sin(e*2+i*.9)):5;x.fillStyle=`hsl(${190+i*3} 90% 60%)`;x.fillRect(150+i*12.5,130-a/2,7,a)}
+x.textAlign='left';x.font='18px sans-serif';const full=v[0],n=st==0?Math.max(0,Math.floor((s-.4)*9)):full.length;x.fillStyle='#e6edff';x.fillText('“'+full.slice(0,n)+(n<full.length?'':'”'),30,225);
+if(st>=2){[['Intent: '+v[1],'#7c3aed'],['Detail: '+v[2],'#0e7490']].forEach(([t_,c],j)=>{x.font='14px sans-serif';x.fillStyle=c;x.beginPath();x.roundRect(30+j*200,245,185,30,15);x.fill();x.fillStyle='#fff';x.fillText(t_,44+j*200,265)})}
+if(st==3){x.fillStyle='#12204f';x.strokeStyle='#22d3ee';x.lineWidth=2;x.beginPath();x.roundRect(30,290,430,38,12);x.fill();x.stroke();x.fillStyle='#bfe9ff';x.font='16px sans-serif';x.fillText('🔊 '+v[3],44,315)}
+cap(7,CP[st])}};
+// core terms
+const seq=(id,n,ms,C,on)=>{const d=$('#'+id);let i=0;const f=()=>{const k=Math.min(i++%(n+3),n);d.querySelectorAll('[data-a]').forEach(e=>e.classList.toggle('sh',k>=+e.dataset.a));let c='';for(let j=0;j<=k;j++)if(C[j])c=C[j];cap(id,c);on&&on(k)};f();tm(f,ms)};
+M.s1=M.s2=()=>{loop=nn(cur==2?'nnA':'nnB')};
+M.k1=()=>seq('k1',9,800,{0:'A dataset starts as an empty folder.',1:'Each photo is one example.',5:'More examples help the computer learn.',9:'A real dataset can have thousands of photos.'},k=>{$('#n1').textContent='Examples: '+(k<9?k:'1,000+')});
+M.k2=()=>seq('k2',4,1400,{0:'Here is a photo. What clues can we see?',1:'Clue 1: the ears.',2:'Clue 2: the nose.',3:'Clue 3: the size.',4:'These clues are called features (X).'});
+M.k3=()=>seq('k3',5,1100,{0:'These photos have no answers yet.',1:'Each photo gets a tag with the right answer.',5:'The right answers are called labels (Y).'});
+M.k4=()=>seq('k4',4,1300,{0:'A model starts with data.',2:'The model looks inside the data.',3:'It finds patterns.',4:'Now the model knows a rule!'});
+M.k5=()=>seq('k5',5,1300,{0:'Training starts. The model makes guesses.',1:'Try 1: Wrong. It sees the right answer.',2:'Try 2: Wrong again. It learns more.',3:'Try 3: Correct!',4:'Try 4: Correct!',5:'After practice, the model gets better.'},k=>{$('#b5').style.width=k/5*100+'%'});
+const MAP=[0,1,'s1','k1','k2','k3','k4','k5','s2',2,6,7,8];
+// navigation
+function go(n){n=Math.max(0,Math.min(S.length-1,n));if(n===cur)return;T.forEach(i=>{clearTimeout(i);clearInterval(i)});T=[];loop=null;cur=n;
+S.forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('pv',i<n)});$('#pg').style.width=(n+1)/S.length*100+'%';$('#num').textContent=`${n+1} / ${S.length}`;M[MAP[n]]()}
+document.querySelectorAll('#h1,h1.dv').forEach(h=>h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${.2+i*.12}s">${w}</span>`).join(' '));
+$('#nx').onclick=()=>go(cur+1);$('#pv').onclick=()=>go(cur-1);
+$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='PageDown')go(cur+1);else if(e.key=='ArrowLeft'||e.key=='PageUp')go(cur-1);else if(e.key=='Home')go(0);else if(e.key=='End')go(S.length-1);else if(e.key=='f'||e.key=='F')$('#fs').click()});
+go(0);
+</script></body></html>
